@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Login</title>
+    <style>
+        body {
+            background-color: #cecece;
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .container_login {
+            background-color: #979797;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .form_estilizado {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        input {
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            width: 100%;
+            max-width: 250px;
+            height: 45px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        /* Estilo para o link de cadastro */
+        .link-cadastro {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .link-cadastro:hover {
+            color: #000;
+            text-decoration: underline;
+        }
+
+        button {
+            border-radius: 8px;
+            background-color: #00ff00;
+            border: none;
+            width: 100%;
+            max-width: 250px;
+            height: 45px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px; /* Um espacinho extra antes do botão */
+        }
+
+        button:hover {
+            background-color: #00cc00;
+        }
+    </style>
+</head>
+<body>
+
+    {% with mensagens = get_flashed_messages() %}
+        {% if mensagens %}
+             {% for msg in mensagens %}
+              <p style="color: rgb(255, 63, 63);">{{ msg }} </p>
+
+              
+             {% endfor %}
+        {% endif %}
+            
+    {% endwith %}
+
+    <h1>Bem Vindo a To Do List!</h1>
+
+    <div class="container_login">
+        <h2>Login</h2>
+        
+        <form action="/login" method="POST" class="form_estilizado">
+            <input type="text" placeholder="Insira seu nome" name="nome" required>
+            <input type="password" placeholder="Insira sua senha" name="senha" required>
+            
+            <a href="{{ url_for('Registro') }}" class="link-cadastro">Ainda não tem conta? Cadastrar-se</a>
+            
+            <button type="submit">Entrar</button>
+        </form>
+
+    
+        
+    </div>
+
+</body>
+</html>

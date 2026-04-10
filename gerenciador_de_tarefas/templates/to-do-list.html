@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Minhas Tarefas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #2b2b40);
+            color: #fff;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .task-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .task-form input {
+            flex: 1;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .task-form button {
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: none;
+            background: #5c7cfa;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .task-form button:hover {
+            background: #4a6cf7;
+        }
+
+        .tasks-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px 18px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .task-text {
+            margin: 0;
+            font-size: 16px;
+            word-break: break-word;
+        }
+
+      @media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    .task-form {
+        flex-direction: column;
+    }
+}
+
+
+          .task-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px 18px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+        .delete {
+    background: #e03131;
+    color: #fff;
+    margin-left: 320px;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    align-self: flex-end;
+    transition: background 0.2s, transform 0.1s;
+        }
+
+        .delete:hover {
+    background: #c92a2a;
+    transform: scale(1.05);
+        }
+
+.delete:active {
+    transform: scale(0.95);
+        }
+
+.editar {
+    border-radius: 8px;
+    background-color: #4a6cf7;
+    color: white;
+    border: #1e1e2f;
+    height: 40px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.1s;
+}
+.editar:hover {
+     background: hsl(235, 55%, 43%);
+    transform: scale(1.05);
+}
+.editar:active {
+    transform: scale(0.95)
+}
+    </style>
+</head>
+<body>
+
+    <h1>📋 Minhas Tarefas</h1>
+    <h2>olá {{usuario_html.nome}}</h2>
+
+    <div class="container">
+
+        <!-- FORMULÁRIO -->
+        <form class="task-form" method="POST">
+            <input 
+                type="text" 
+                name="tarefa" 
+                placeholder="Digite sua tarefa..."
+                required
+                
+            >
+
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <!-- LISTA -->
+        <div class="tasks-container">
+            {% for task in tarefa_html %}
+                <div class="task-card">
+                   
+                    <p class="task-text">{{ task.tarefa }}</p>
+                   <a href="{{ url_for('Deletar_tarefa', id=task.id) }}">
+                     <button class="delete">X</button>
+                    </a>
+                    <a href="{{url_for('Editar', id=task.id)}}">
+                        <button class="editar" type="submit">Editar tarefa</button>
+                    </a>
+                </div>
+            {% endfor %}    
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Usuários</title>
+    <style>
+        /* Configurações Gerais */
+        body {
+            background-color: rgb(8, 8, 92);
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: white;
+            margin-top: 100px;
+            font-size: 40px;
+            text-align: center;
+        }
+
+        /* Container Principal (Grid/Flex) */
+        .container-usuarios {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px; /* Espaço entre os cards */
+            padding: 20px;
+            width: 80%;
+            background-color: rgb(76, 80, 203);
+            border: 1px solid black;
+            border-radius: 5px;
+        }
+
+        /* Card de cada usuário */
+        .card-usuario {
+            display: flex;
+            flex-direction: column; /* Organiza nome em cima e botão embaixo */
+            align-items: center;
+            border: 1px solid black;
+            border-radius: 7px;
+            background-color: rgb(41, 41, 125);
+            color: white;
+            padding: 20px;
+            min-width: 200px;
+        }
+
+        p {
+            margin: 0 0 15px 0; /* Espaçamento apenas abaixo do texto */
+        }
+
+        /* Estilo do Botão */
+        button {
+            cursor: pointer;
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>LISTA DE USUÁRIOS</h1>
+
+    <div class="container-usuarios">
+        {% for user in usuario %}
+            <div class="card-usuario">
+                <p><strong>Nome:</strong> {{user.nome}}</p>
+                
+                <a href="{{url_for('Banir', id=user.id)}}">
+                    <button type="button">Banir usuário</button>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

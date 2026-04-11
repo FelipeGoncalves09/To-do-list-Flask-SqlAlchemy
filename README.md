@@ -22,8 +22,8 @@ CRUD de Tarefas: Criação, leitura, edição e exclusão de tarefas.
 * `templates/`: Páginas HTML (index, registro, editar, etc).
 * `instance/`: Localização da base de dados `users.db`.
 
-## ⚙️ Como executar o projeto
+##  Como executar o projeto
 
 1. Certifique-se de ter o Python instalado.
 2. Clone este repositório:
-  [https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git](https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git)
+   https://github.com/FelipeGoncalves09/To-do-list-Flask-SqlAlchemy.git
